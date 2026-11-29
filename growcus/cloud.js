@@ -84,8 +84,10 @@ async function loadcloud(user){
         treevisual.querySelector('img').src = sessionskin.stages[2];
     }
 
-    const { data: bought } = await sb.from('purchases').select('skin_id').eq('user_id', user.id);
-    cloudowned = (bought || []).map(r => r.skin_id);
+    const { data: bought } = await sb.from('purchases').select('skin_id, expires_at').eq('user_id', user.id);
+    cloudowned = (bought || [])
+        .filter(r => !r.expires_at || new Date(r.expires_at) > new Date())
+        .map(r => r.skin_id);
     if (typeof renderpicker === 'function') renderpicker();
     if (typeof rendershop === 'function') rendershop();
 
