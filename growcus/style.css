@@ -1758,7 +1758,22 @@ ul li a{ transition: opacity .2s, transform .2s var(--ease); }
     margin-left:5px;
 }
 .buyall .full{ display:none !important; }
-@media (min-width:900px){ .buyall .full{ display:inline !important; } }
+@media (max-width:900px){
+    .tabrow{
+        flex-wrap:wrap;
+        left:80px;
+        right:12px;
+        row-gap:8px;
+    }
+    .buyall{
+        flex:0 0 100%;
+        width:100%;
+        padding:10px 8px;
+        font-size:.8rem;
+        letter-spacing:0;
+    }
+    .shopscreen .shopgrid{ margin-top:130px; }
+}
 
 
 
