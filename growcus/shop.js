@@ -26,7 +26,9 @@ const FREESKINS = ['def'];   // put your real free skin id(s) here
 let cloudowned = [];
 
 function getowned(){
-    return [...new Set([...FREESKINS, ...(currentuid ? cloudowned : [])])];
+    const mine = currentuid ? cloudowned : [];
+    if (mine.includes('all')) return shopitems.map(s => s.id);
+    return [...new Set([...FREESKINS, ...mine])];
 }
 
 function buyskin(){
