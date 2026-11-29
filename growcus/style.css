@@ -1757,7 +1757,7 @@ ul li a{ transition: opacity .2s, transform .2s var(--ease); }
 .tabrow{
     margin-left:5px;
 }
-.buyall .full{ display:none !important; }
+.buyall .full{ display:inline; }
 @media (max-width:900px){
     .tabrow{
         flex-wrap:wrap;
