@@ -1754,6 +1754,10 @@ ul li a{ transition: opacity .2s, transform .2s var(--ease); }
 }
 .buyall:disabled:active{ transform:none; box-shadow:0 3px 0 #2a2a2a; }
 
+.tabrow{
+    margin-top:-2px;
+]
+
 
 
 
