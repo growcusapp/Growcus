@@ -1740,6 +1740,40 @@ ul li a{ transition: opacity .2s, transform .2s var(--ease); }
     100% { opacity:1; transform: none; }
 }
 
+.buyall{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    width:300px;
+    max-width:90%;
+    height:50px;
+    margin:12px auto 6px;
+    padding:0;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(180deg,#43a047,#2e7d32);
+    color:#fff;
+    font-family:inherit;
+    font-size:15px;
+    font-weight:600;
+    letter-spacing:.2px;
+    cursor:pointer;
+    box-shadow:0 3px 0 #1b5e20, 0 0 18px rgba(67,160,71,.25);
+    transition:transform .1s ease, box-shadow .1s ease, opacity .2s ease;
+    flex-basis:100%;
+}
+.buyall:hover{ box-shadow:0 3px 0 #1b5e20, 0 0 24px rgba(67,160,71,.4); }
+.buyall:active{ transform:translateY(3px); box-shadow:0 0 0 #1b5e20; }
+.buyall:disabled{
+    background:#3a3a3a;
+    color:#999;
+    box-shadow:0 3px 0 #2a2a2a;
+    cursor:not-allowed;
+    opacity:1;
+}
+.buyall:disabled:active{ transform:none; box-shadow:0 3px 0 #2a2a2a; }
+
 
 
 
