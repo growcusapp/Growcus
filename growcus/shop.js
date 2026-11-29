@@ -184,3 +184,8 @@ function syncskin(){
     }
 }
 setInterval(syncskin, 700);
+
+const buyallbtn = document.getElementById('buyallbtn');
+buyallbtn.addEventListener('click', ()=>{
+    window.open('https://whop.com/checkout/plan_6Lk6sOIhQipC3' + '?email=' + encodeURIComponent(user.email || ''), '_blank');
+});
