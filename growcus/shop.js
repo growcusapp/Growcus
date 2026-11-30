@@ -187,8 +187,13 @@ function syncskin(){
 }
 setInterval(syncskin, 700);
 
-const buyallbtn = document.getElementById('buyallbtn');
-buyallbtn.innerHTML = '⭐ All skins<span class="full"> · 3 months · ₹150/$1.6</span>';
-buyallbtn.addEventListener('click', ()=>{
-    window.open('https://whop.com/checkout/plan_6Lk6sOIhQipC3' + '?email=' + encodeURIComponent(user.email || ''), '_blank');
+
+document.getElementById('buyallbtn').addEventListener('click', ()=>{
+    const u = JSON.parse(localStorage.getItem('user') || 'null');
+    if (!u) {
+        showtoast('Sign in to buy');
+        document.querySelector('.authscreen').classList.add('open');
+        return;
+    }
+    window.open('https://whop.com/checkout/plan_6Lk6sOIhQipC3?email=' + encodeURIComponent(u.email), '_blank');
 });
