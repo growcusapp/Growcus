@@ -1766,8 +1766,9 @@ ul li a{ transition: opacity .2s, transform .2s var(--ease); }
         row-gap:8px;
     }
     .buyall{
-        flex:0 0 100%;
-        width:100%;
+        flex:0 0 calc(100% + 73px);
+        width:calc(100% + 73px);
+        margin-left:-73px;
         padding:10px 8px;
         font-size:.8rem;
         letter-spacing:0;
