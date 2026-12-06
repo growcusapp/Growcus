@@ -87,6 +87,17 @@ pickerbox.addEventListener('click',(e)=>{
 let shoptab = 'buy';
 
 function rendershop(){
+    const hasall = currentuid && cloudowned.includes('all');
+    const b = document.getElementById('buyallbtn');
+    b.style.display = '';
+    b.disabled = !!hasall;
+    b.innerHTML = hasall
+        ? '✓ All skins unlocked'
+        : '⭐ All skins<span class="full"> · 3 months · ₹150/$1.6</span>';
+    const rs = document.getElementById('setreset');
+    rs.disabled = !hasall;
+    rs.style.filter = hasall ? 'none' : 'grayscale(1)';
+    rs.style.opacity = hasall ? '1' : '.6';
     let owned = getowned();
     shopgrid.innerHTML='';
 
