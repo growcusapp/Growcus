@@ -1521,9 +1521,9 @@ ul li a i{
     transition: cubic-bezier(0.075, 0.82, 0.165, 1);
 }
 
-#setreset{
+/*#setreset{
     filter: grayscale();
-}
+}*/
 
 .namewrap{
     display: flex;
