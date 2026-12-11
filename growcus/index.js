@@ -710,3 +710,55 @@ function showfirsthints() {
 document.addEventListener('click', ()=>{
     menopen = sidebar.classList.contains('active');
 }, true);
+
+
+let deferredinstall = null;
+const installbar = document.getElementById('installbar');
+const installtxt = document.getElementById('installtxt');
+const installyes = document.getElementById('installyes');
+const installno = document.getElementById('installno');
+
+const isstandalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+const isios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+const ismac = /mac/i.test(navigator.platform);
+
+function installdismissed(){
+    try { return Number(localStorage.getItem('installdismiss') || 0) > Date.now(); }
+    catch(e){ return false; }
+}
+function hideinstall(days){
+    installbar.classList.remove('show');
+    try { localStorage.setItem('installdismiss', Date.now() + days * 86400000); } catch(e){}
+}
+function showinstall(){
+    if (isstandalone || installdismissed()) return;
+    if (typeof onbd !== 'undefined' && onbd) { setTimeout(showinstall, 15000); return; }  // not during onboarding
+    if (isios) {
+        installtxt.textContent = 'Tap Share, then "Add to Home Screen"';
+        installyes.style.display = 'none';
+    } else if (!deferredinstall) {
+        installtxt.textContent = 'Bookmark Growcus: press ' + (ismac ? '⌘+D' : 'Ctrl+D');
+        installyes.style.display = 'none';
+    }
+    installbar.classList.add('show');
+}
+
+window.addEventListener('beforeinstallprompt', (e)=>{
+    e.preventDefault();
+    deferredinstall = e;
+});
+window.addEventListener('appinstalled', ()=>{
+    installbar.classList.remove('show');
+    deferredinstall = null;
+});
+
+installyes.addEventListener('click', async ()=>{
+    if (!deferredinstall) return;
+    deferredinstall.prompt();
+    await deferredinstall.userChoice;
+    deferredinstall = null;
+    installbar.classList.remove('show');
+});
+installno.addEventListener('click', ()=> hideinstall(14));
+
+setTimeout(showinstall, 45000);   // shows after 45 seconds on the site
