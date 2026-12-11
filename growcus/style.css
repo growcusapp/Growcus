@@ -1776,7 +1776,40 @@ ul li a{ transition: opacity .2s, transform .2s var(--ease); }
     .shopscreen .shopgrid{ margin-top:130px; }
 }
 
-
+.installbar{
+    position:fixed;
+    left:50%;
+    bottom:16px;
+    transform:translate(-50%,20px);
+    width:calc(100% - 32px);
+    max-width:420px;
+    box-sizing:border-box;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:10px 12px 10px 16px;
+    background:#313131;
+    color:aliceblue;
+    border-radius:20px;
+    box-shadow:0 6px 16px rgba(0,0,0,.5);
+    font-size:.9rem;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .3s ease, transform .3s ease;
+    z-index:100000;
+}
+.installbar.show{ opacity:1; pointer-events:auto; transform:translate(-50%,0); }
+.installbar span{ flex:1; }
+.installbar button{
+    border:none;
+    border-radius:20px;
+    padding:8px 16px;
+    font-weight:700;
+    cursor:pointer;
+    background:rgb(71,203,71);
+    color:#132a13;
+}
+#installno{ background:transparent; color:#aaa; padding:8px; }
 
 
 
